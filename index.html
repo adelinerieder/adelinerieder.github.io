@@ -138,6 +138,7 @@ p{margin:0}
 .arch-in{width:100%;height:100%;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--acc);display:grid;place-items:center;position:relative;transform-style:preserve-3d;transition:transform .5s var(--out);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .arch-in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(42,26,57,.18) 1.2px,transparent 1.6px);background-size:16px 16px}
 .arch-in b{font-family:var(--fd);font-variation-settings:var(--fdvar);font-weight:var(--fdw);font-size:clamp(80px,9vw,150px);color:var(--acc-ink);line-height:1;position:relative}
+.arch-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:1}
 .arch-in small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--acc-ink);opacity:.7}
 .ring{position:absolute;right:-52%;top:-24%;width:clamp(96px,9vw,130px);aspect-ratio:1;z-index:3;animation:spin 14s linear infinite}
 .ring svg{width:100%;height:100%}
@@ -771,7 +772,7 @@ P.home=()=>`
  </div>
  <div class="hero-name" id="heroName">
   <h1 class="d-xxl" aria-label="Adeline">${split("Adeline")}</h1>
-  <div class="arch pop" id="arch"><div class="arch-in" id="archIn"><b>A</b><small>Photo of Adeline</small></div>
+  <div class="arch pop" id="arch"><div class="arch-in" id="archIn"><img src="adeline.jpg" alt="Adeline, smiling, with long blonde hair" width="480" height="480"></div>
    <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">Available for new projects • Book a call • </textPath></text></svg><i></i></div>
   </div>
   <span class="stk stk-1 pop" data-drag>UI/UX design</span>
@@ -858,7 +859,7 @@ const PRINC=[
 ];
 P.about=()=>`
 <section class="phead"><div class="wrap ab">
- <div class="arch" id="arch"><div class="arch-in" id="archIn"><b>A</b><small>Photo of Adeline</small></div><p class="note">That's me, somewhere between Figma and coffee.</p></div>
+ <div class="arch" id="arch"><div class="arch-in" id="archIn"><img src="adeline.jpg" alt="Adeline, smiling, with long blonde hair" width="480" height="480"></div><p class="note">That's me, somewhere between Figma and coffee.</p></div>
  <div><h1 class="d-xl" aria-label="Hi, I'm Adeline.">${split("Hi, I'm")}<br>${split("Adeline.")}</h1>
   <div class="lead" style="margin-top:32px;display:grid;gap:1em;max-width:56ch">
    <p style="font-size:clamp(22px,2vw,30px);line-height:1.3;font-weight:600">I'm a UI/UX and product designer who loves turning messy ideas into things that feel simple.</p>
