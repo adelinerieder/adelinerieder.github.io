@@ -485,27 +485,6 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 .mcta.on{transform:none}
 @media (max-width:860px){.mcta{display:block}}
 
-/* review panel */
-.rev{position:fixed;left:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:52;width:min(310px,calc(100vw - 24px));background:var(--light);color:var(--ink);border-radius:22px;box-shadow:0 24px 60px -24px rgba(0,0,0,.6);font-size:14px}
-.rev-t{width:100%;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:none;border:0;cursor:pointer;font-weight:700;color:var(--ink)}
-.rev-t svg{width:16px;height:16px;transition:transform .4s var(--out)}
-.rev-t[aria-expanded="true"] svg{transform:rotate(180deg)}
-.rev-b{padding:0 16px 16px;display:grid;gap:14px;max-height:min(70vh,560px);overflow:auto}
-.rev-b[hidden]{display:none}
-.rev .mute{color:var(--inkm)}
-.rev fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
-.rev legend{color:var(--inkm);margin-bottom:6px;padding:0}
-.opts{display:flex;gap:6px;flex-wrap:wrap}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0;margin:0}
-.opt span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--lline);cursor:pointer;font-weight:600;line-height:1;color:var(--ink)}
-.opt input:checked+span{background:var(--ink);color:var(--light);border-color:var(--ink)}
-.opt input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
-.sw{display:inline-flex}
-.sw i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--light);margin-left:-4px}
-.sw i:first-child{margin-left:0}
-@media (max-width:860px){.rev{left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}.rev:not(:has([aria-expanded="true"])){width:auto}}
-
 /* frames (project visuals) */
 .fr{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:var(--ar,4/3);width:100%;background-color:hsl(var(--h) 46% 92%);background-image:radial-gradient(circle,hsl(var(--h) 30% 70% / .5) 1.1px,transparent 1.5px);background-size:20px 20px;isolation:isolate}
 .fr-tag{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:hsl(var(--h) 30% 40%);background:hsl(var(--h) 50% 97% / .8);padding:3px 8px;border-radius:6px}
@@ -582,21 +561,6 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 <div class="mcta" id="mcta"><a href="#/contact" class="btn btn-acc">Book a free call</a></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
-<div class="rev" id="rev" role="region" aria-label="Review panel">
-  <button class="rev-t" id="revT" type="button" aria-expanded="false" aria-controls="revB">Review panel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
-  <div class="rev-b" id="revB" hidden>
-    <p class="mute">For review only. Text, numbers, and quotes are sample content.</p>
-    <fieldset><legend>Colour palette</legend><div class="opts">
-      <label class="opt"><input type="radio" name="pal" value="a" checked><span><span class="sw"><i style="background:#2A1A39"></i><i style="background:#FF8FB1"></i><i style="background:#FFE07A"></i></span>Aubergine and blush</span></label>
-      <label class="opt"><input type="radio" name="pal" value="b"><span><span class="sw"><i style="background:#14302B"></i><i style="background:#F2C14E"></i><i style="background:#F59A7A"></i></span>Forest and saffron</span></label>
-    </div></fieldset>
-    <fieldset><legend>Font pairing</legend><div class="opts">
-      <label class="opt"><input type="radio" name="font" value="a" checked><span>Fraunces + Manrope</span></label>
-      <label class="opt"><input type="radio" name="font" value="b"><span>Unbounded + Manrope</span></label>
-    </div></fieldset>
-    <div id="revTpl"></div>
-  </div>
-</div>
 
 <dialog class="lb" id="lb" aria-label="Image viewer"><div class="lb-in">
   <div class="lb-top"><span id="lbCount"></span><button class="icon-btn" id="lbClose" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -920,7 +884,6 @@ function render(){
   if(lenis)lenis.scrollTo(0,{immediate:true});else window.scrollTo(0,0);
   initShared();
   ({home:initHome,work:initWork,detail:initDetail,services:initServices,contact:initContact,about:initAbout}[r.kind]||(()=>{}))();
-  renderTplControls(r.kind==="detail");
   $("#mcta").style.visibility=r.kind==="contact"?"hidden":"visible";
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(booted)document.body.classList.add("go")}));
 }
@@ -1042,11 +1005,6 @@ function initDetail(){
   lb.onkeydown=e=>{if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1)};lb.onclose=()=>{if(lenis)lenis.start()};
   box._rerender=()=>{box.innerHTML=detailBody(item);$$(".reveal",box).forEach(el=>el.classList.add("in"));document.body.classList.add("go");if(lenis)lenis.resize()};
 }
-function renderTplControls(on){
-  const host=$("#revTpl");if(!on){host.innerHTML="";return}
-  host.innerHTML=`<fieldset><legend>Project page: text length</legend><div class="opts">${["short","long"].map(v=>`<label class="opt"><input type="radio" name="tt" value="${v}" ${TPL.text===v?"checked":""}><span>${v==="short"?"Short":"Long"}</span></label>`).join("")}</div></fieldset>
-  <fieldset style="margin-top:14px"><legend>Project page: images</legend><div class="opts">${[1,3,6,10].map(n=>`<label class="opt"><input type="radio" name="ti" value="${n}" ${TPL.imgs===n?"checked":""}><span>${n}</span></label>`).join("")}</div></fieldset>`;
-}
 function initServices(){}
 
 /* ---------- contact ---------- */
@@ -1086,17 +1044,6 @@ function initContact(){
 }
 
 
-
-/* ---------- review panel ---------- */
-const revT=$("#revT"),revB=$("#revB");
-revT.addEventListener("click",()=>{const o=revT.getAttribute("aria-expanded")!=="true";revT.setAttribute("aria-expanded",String(o));revB.hidden=!o});
-function applyStyle(pal,font){document.documentElement.dataset.pal=pal;document.documentElement.dataset.font=font;try{localStorage.setItem("ad2-style",JSON.stringify({pal,font}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem("ad2-style")||"null");if(s){document.documentElement.dataset.pal=s.pal;document.documentElement.dataset.font=s.font;$(`input[name=pal][value="${s.pal}"]`).checked=true;$(`input[name=font][value="${s.font}"]`).checked=true}}catch(e){}
-revB.addEventListener("change",e=>{
-  const n=e.target.name;
-  if(n==="pal"||n==="font")applyStyle($("input[name=pal]:checked").value,$("input[name=font]:checked").value);
-  if(n==="tt"||n==="ti"){if(n==="tt")TPL.text=e.target.value;else TPL.imgs=+e.target.value;const b=$("#pdw");if(b&&b._rerender)b._rerender()}
-});
 
 /* ---------- boot: preloader counts up, then the page lifts in ---------- */
 go();
