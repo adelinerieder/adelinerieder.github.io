@@ -116,7 +116,8 @@ p{margin:0}
 .tx span{font-family:var(--fd);font-variation-settings:var(--fdvar);font-weight:var(--fdw);font-size:clamp(48px,10vw,150px);letter-spacing:var(--fdls)}
 
 /* split text */
-.ch{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em;margin:0 -.06em -.1em}
 .ch>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--out);transition-delay:calc(var(--i) * .045s)}
 .go .ch>span{transform:none}
 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
@@ -185,7 +186,7 @@ p{margin:0}
 :root[data-font="b"] .scard-t h3{font-size:clamp(32px,4.2vw,68px)}
 .scard-t p{color:rgba(255,255,255,.78);max-width:36ch;font-size:clamp(16px,1.3vw,19px)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.tags li{min-height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600}
+.tags li{min-height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;white-space:nowrap}
 .scard-go{display:inline-flex;align-items:center;gap:12px;font-weight:700}
 .scard-go span{width:52px;height:52px;border-radius:50%;background:#fff;color:hsl(var(--h) 34% 22%);display:grid;place-items:center;transition:transform .6s var(--out)}
 .scard:hover .scard-go span{transform:rotate(-45deg) scale(1.08)}
@@ -347,6 +348,7 @@ p{margin:0}
 .light .tool-list li{border-color:var(--lline)}
 .tl-ic{width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:14px}
 .tl-ic svg{width:17px;height:17px;fill:currentColor}
+.tl-ic[data-m]::before{content:attr(data-m);letter-spacing:-.02em}
 .tline{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,3vw,44px);position:relative}
 .tline::before,.tline::after{content:"";position:absolute;left:25px;top:26px;bottom:26px;width:2px;background:var(--line)}
 .tline::after{background:var(--acc);transform:scaleY(0);transform-origin:50% 0;transition:transform 1.6s var(--out) .15s}
@@ -385,6 +387,23 @@ p{margin:0}
 
 /* lightbox */
 dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100svh;color:#fff}
+dialog.bk{border:0;padding:0;margin:auto;width:min(1080px,calc(100vw - 32px));height:min(780px,calc(100svh - 32px));max-width:none;max-height:none;border-radius:26px;overflow:hidden;background:#fff;color:#1d1a24;box-shadow:0 40px 120px -30px rgba(0,0,0,.7)}
+dialog.bk[open]{animation:bkIn .45s var(--out)}
+@keyframes bkIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+dialog.bk::backdrop{background:rgba(14,10,22,.82);backdrop-filter:blur(4px)}
+.bk-in{height:100%;display:grid;grid-template-rows:auto 1fr}
+.bk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 24px;border-bottom:1px solid rgba(0,0,0,.08)}
+.bk-top b{font-size:16px}
+.bk-act{display:flex;align-items:center;gap:6px}
+.bk-ext{font-size:14px;font-weight:600;color:inherit;opacity:.7;padding:10px 12px;border-radius:999px}
+.bk-ext:hover{opacity:1;background:rgba(0,0,0,.05)}
+.bk-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.bk-x:hover{background:rgba(0,0,0,.05)}
+.bk-x svg{width:20px;height:20px}
+.bk-frame{position:relative;overflow:auto;-webkit-overflow-scrolling:touch}
+.bk-frame iframe{display:block;width:100%;height:100%;min-height:700px;border:0}
+.bk-load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#6b6575;font-weight:600}
+@media (max-width:640px){dialog.bk{width:100vw;height:100svh;border-radius:0}.bk-top{padding-left:18px}.bk-ext{display:none}}
 dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 .lb-in{height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:20px;padding:calc(env(safe-area-inset-top,0px) + 20px) var(--pad) calc(env(safe-area-inset-bottom,0px) + 20px)}
 .lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -423,7 +442,7 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 .princ h3{font-size:clamp(24px,2vw,32px)}
 .tgroups{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(36px,4vw,56px)}
 .inds{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;list-style:none;padding:0}
-.inds li{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-weight:600}
+.inds li{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 32%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);font-weight:600;white-space:nowrap}
 @media (max-width:960px){.ab,.princ,.tgroups{grid-template-columns:1fr}.ab .arch{max-width:320px}.ab .note{right:0}}
 
 /* contact */
@@ -453,7 +472,13 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 .book{position:sticky;top:110px;border-radius:30px;background:var(--light);color:var(--ink);padding:clamp(24px,2.6vw,36px);display:grid;gap:18px}
 .book .tlabel,.book small{color:var(--inkm)}
 .book-h{display:flex;gap:14px;align-items:center}
-.book-h .av{background:var(--acc);color:var(--acc-ink)}
+.book-h .av{background:var(--acc);color:var(--acc-ink);object-fit:cover;object-position:50% 25%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#formErr:empty{display:none}
+#formErr a{color:inherit;text-decoration:underline}
+.book-pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:600}
+.book-pts li{display:flex;gap:10px;align-items:center}
+.book-pts svg{width:18px;height:18px;flex-shrink:0;color:var(--acc)}
 .book-h b{display:block;font-size:18px}
 .book-h small{font-size:14px}
 .days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -490,6 +515,7 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 .fr-tag{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:hsl(var(--h) 30% 40%);background:hsl(var(--h) 50% 97% / .8);padding:3px 8px;border-radius:6px}
 .fr-in{position:absolute;inset:13% 11% 0;transition:transform .9s var(--out)}
 .fr-lab{position:absolute;left:0;top:-22px;font-size:11px;font-weight:600;color:hsl(var(--h) 30% 42%);white-space:nowrap}
+.fr-lab::before{content:attr(data-l)}
 .ui{position:absolute;inset:0;bottom:0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 30px 60px -28px hsl(var(--h) 40% 25% / .55);padding:4.5%;display:grid;gap:5%;align-content:start}
 .ui-w{grid-template-rows:8% 50% 28%}.ui-d{grid-template-rows:8% 1fr}.ui-l{grid-template-rows:8% 38% 30%}
 .ui-bar{display:flex;justify-content:space-between;align-items:center}
@@ -548,20 +574,24 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 <header class="hdr" id="hdr">
   <a href="#/" class="logo" aria-label="Adeline, home"><i></i>Adeline</a>
   <nav class="nav" aria-label="Main"><a href="#/work">Work</a><a href="#/services">Services</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav>
-  <a href="#/contact" class="btn btn-acc" data-mag>Book a free call</a>
+  <a data-book href="#/contact" class="btn btn-acc" data-mag>Book a free call</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span class="sr">Menu</span></button>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile">
   <a href="#/">Home</a><a href="#/work">Work</a><a href="#/services">Services</a><a href="#/about">About</a><a href="#/contact">Contact</a>
-  <a href="#/contact" class="btn">Book a free call</a>
+  <a data-book href="#/contact" class="btn">Book a free call</a>
 </nav>
 
 <main id="app" tabindex="-1"></main>
 <footer id="foot"></footer>
-<div class="mcta" id="mcta"><a href="#/contact" class="btn btn-acc">Book a free call</a></div>
+<div class="mcta" id="mcta"><a data-book href="#/contact" class="btn btn-acc">Book a free call</a></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 
+<dialog class="bk" id="bk" aria-labelledby="bkT"><div class="bk-in">
+  <div class="bk-top"><b id="bkT">Book a free 30-minute call</b><div class="bk-act"><a class="bk-ext" id="bkExt" target="_blank" rel="noopener">Open in new tab</a><button class="bk-x" id="bkClose" type="button" aria-label="Close booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+  <div class="bk-frame" id="bkFrame" data-lenis-prevent><p class="bk-load">Loading calendar…</p></div>
+</div></dialog>
 <dialog class="lb" id="lb" aria-label="Image viewer"><div class="lb-in">
   <div class="lb-top"><span id="lbCount"></span><button class="icon-btn" id="lbClose" aria-label="Close viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="lb-stage" id="lbStage"></div>
@@ -587,11 +617,19 @@ const QM='<svg class="tq-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ini=n=>n.replace(/^Dr\. /,"").split(" ").map(w=>w[0]).join("");
 
+/* ---------- site links: edit these two ---------- */
+const BOOKING_URL="https://calendly.com/adelinerieder/30min";   // your Calendly or Cal.com link, e.g. https://calendly.com/your-name/30min
+const LINKEDIN_URL="https://www.linkedin.com/in/adeline-rieder-10bba1277/";   // your LinkedIn profile URL
+const EMAIL="adelinerieder50@gmail.com";
+const FORM_ENDPOINT=`https://formsubmit.co/ajax/${EMAIL}`;   // contact form delivery (FormSubmit)
+const CALL_HREF=BOOKING_URL||`mailto:${EMAIL}?subject=${encodeURIComponent("Free 30-minute call")}`;
+
 /* ---------- tool icons ---------- */
 const ICONS={"Figma":["F24E1E","M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"],"Webflow":["146EF5","m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z"],"WordPress":["21759B","M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"],"HubSpot":["FF7A59","M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"],"Squarespace":["000000","M22.655 8.719c-1.802-1.801-4.726-1.801-6.564 0l-7.351 7.35c-.45.45-.45 1.2 0 1.65.45.449 1.2.449 1.65 0l7.351-7.351c.899-.899 2.362-.899 3.264 0 .9.9.9 2.364 0 3.264l-7.239 7.239c.9.899 2.362.899 3.263 0l5.589-5.589c1.836-1.838 1.836-4.763.037-6.563zm-2.475 2.437c-.451-.45-1.201-.45-1.65 0l-7.354 7.389c-.9.899-2.361.899-3.262 0-.45-.45-1.2-.45-1.65 0s-.45 1.2 0 1.649c1.801 1.801 4.726 1.801 6.564 0l7.351-7.35c.449-.487.449-1.239.001-1.688zm-2.439-7.35c-1.801-1.801-4.726-1.801-6.564 0l-7.351 7.351c-.45.449-.45 1.199 0 1.649s1.2.45 1.65 0l7.395-7.351c.9-.899 2.371-.899 3.27 0 .451.45 1.201.45 1.65 0 .421-.487.421-1.199-.029-1.649h-.021zm-2.475 2.437c-.45-.45-1.2-.45-1.65 0l-7.351 7.389c-.899.9-2.363.9-3.265 0-.9-.899-.9-2.363 0-3.264l7.239-7.239c-.9-.9-2.362-.9-3.263 0L1.35 8.719c-1.8 1.8-1.8 4.725 0 6.563 1.801 1.801 4.725 1.801 6.564 0l7.35-7.351c.451-.488.451-1.238 0-1.688h.002z"],"Framer":["0055FF","M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"],"Notion":["000000","M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"],"Miro":["050038","M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"],"Elementor":["92003B","M12 0C5.372 0 0 5.372 0 12c0 6.626 5.372 12 12 12s12-5.372 12-12c0-6.626-5.372-12-12-12ZM9 17H7V7H9Zm8 0H11V15h6Zm0-4H11V11h6Zm0-4H11V7h6Z"],"Shopify":["7AB55C","M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"],"Google Analytics":["E37400","M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"],"Loom":["625DF5","M24 10.665h-7.018l6.078-3.509-1.335-2.312-6.078 3.509 3.508-6.077L16.843.94l-3.508 6.077V0h-2.67v7.018L7.156.94 4.844 2.275l3.509 6.077-6.078-3.508L.94 7.156l6.078 3.509H0v2.67h7.017L.94 16.844l1.335 2.313 6.077-3.508-3.509 6.077 2.312 1.335 3.509-6.078V24h2.67v-7.017l3.508 6.077 2.312-1.335-3.509-6.078 6.078 3.509 1.335-2.313-6.077-3.508h7.017v-2.67H24zm-12 4.966a3.645 3.645 0 1 1 0-7.29 3.645 3.645 0 0 1 0 7.29z"],"React":["149ECA","M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"]};
 const FALL={Canva:"00C4CC","Adobe Illustrator":"FF9A00","Adobe Photoshop":"31A8FF",GoHighLevel:"3E7BFA",Slack:"4A154B"};
-function toolIcon(t){const i=ICONS[t];if(i)return `<span class="tl-ic" style="--c:#${i[0]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${i[1]}"/></svg></span>`;return `<span class="tl-ic" style="--c:#${FALL[t]||"5E5A7C"}" aria-hidden="true">${t[0]}</span>`}
-const tools=list=>`<ul class="tool-list">${list.map(t=>`<li>${toolIcon(t)}${t}</li>`).join("")}</ul>`;
+const MONO={Canva:"C","Adobe Illustrator":"Ai","Adobe Photoshop":"Ps",GoHighLevel:"G",Slack:"S"};
+function toolIcon(t){const i=ICONS[t];if(i)return `<span class="tl-ic" style="--c:#${i[0]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${i[1]}"/></svg></span>`;return `<span class="tl-ic" style="--c:#${FALL[t]||"5E5A7C"}" data-m="${MONO[t]||t[0]}" aria-hidden="true"></span>`}
+const tools=list=>`<ul class="tool-list">${list.map(t=>`<li>${toolIcon(t)}${t}</li>`).join(" ")}</ul>`;
 
 const CATS=[["all","All"],["ui","UI/UX"],["graphic","Graphic design"],["cms","CMS websites"]];
 const CAT_L={ui:"UI/UX",graphic:"Graphic design",cms:"CMS website"};
@@ -693,7 +731,7 @@ const LABELS={web:"Website, desktop",dash:"Dashboard",mobile:"App screens",land:
 function frame(p,i=0,o={}){
   const v=o.v||(i===0?p.v:VARS[(VARS.indexOf(p.v)+i)%VARS.length]);
   const h=((p.hue||200)+i*12)%360;
-  return `<div class="fr" style="--h:${h}${o.ar?";--ar:"+o.ar:""}" aria-hidden="true"><div class="fr-in"><span class="fr-lab">${o.lab||((p.name||p.t)+", "+LABELS[v].toLowerCase())}</span>${ui(v)}</div>${o.tag?`<span class="fr-tag">${o.tag}</span>`:""}</div>`;
+  return `<div class="fr" style="--h:${h}${o.ar?";--ar:"+o.ar:""}" aria-hidden="true"><div class="fr-in"><span class="fr-lab" data-l="${esc(o.lab||((p.name||p.t)+", "+LABELS[v].toLowerCase()))}"></span>${ui(v)}</div>${o.tag?`<span class="fr-tag">${o.tag}</span>`:""}</div>`;
 }
 function packRows(n){if(n===2)return[2];const pat=[1,2,3,2,2,3],rows=[];let left=n,k=0;while(left>0){let t=pat[k%pat.length];if(left-t===1&&t>1)t=left<=3?left:t-1;t=Math.min(t,left);rows.push(t);left-=t;k++}return rows}
 const COLS={2:["1.4fr 1fr","1fr 1fr","1fr 1.4fr"],3:["1fr 1fr 1fr","2fr 1fr 1fr"]},RAR={1:"16/8",2:"16/6.6",3:"16/5.2"};
@@ -702,7 +740,7 @@ function gallery(p,n){let idx=0,out="";packRows(n).forEach((c,r)=>{out+=`<div cl
 
 /* ---------- shared pieces ---------- */
 const lines=a=>a.map(t=>`<span class="ln"><span>${t}</span></span>`).join("");
-const split=t=>{let i=0;return t.split("").map(c=>c===" "?" ":`<span class="ch"><span style="--i:${i++}">${c}</span></span>`).join("")};
+const split=t=>{let i=0;return t.split(" ").map(w=>`<span class="wd">${[...w].map(c=>`<span class="ch"><span style="--i:${i++}">${c}</span></span>`).join("")}</span>`).join(" ")};
 const pCats=p=>p.cats.map(c=>CAT_L[c]).join(", ");
 function wrow(p){return `<a class="wrow" href="#/work/${p.slug}" data-cats="${p.cats.join(",")}" data-slug="${p.slug}" data-cursor="View"><div class="thumb reveal">${frame(p)}</div><h3>${p.name}</h3><p>${pCats(p)}</p><span>${p.industry}</span><span>${p.year}</span></a>`}
 function process(){return `<ol class="steps">${PROCESS.map(s=>`<li><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join("")}</ol>`}
@@ -710,8 +748,8 @@ function faq(){return `<section class="sec light"><div class="wrap faq"><div><h2
 function marquee(){
   const words=["UI/UX design","Product design","Branding","Webflow","WordPress","Design systems","Landing pages"];
   const tl=["Figma","Webflow","WordPress","Framer","HubSpot","Squarespace","Adobe Illustrator","Notion","Miro","Shopify"];
-  const row1=words.map(w=>`<span>${w}</span><i></i>`).join("");
-  const row2=tl.map(t=>`<b>${toolIcon(t)}${t}</b>`).join("");
+  const row1=words.map(w=>`<span>${w}</span> <i></i> `).join("");
+  const row2=tl.map(t=>`<b>${toolIcon(t)}${t}</b> `).join("");
   return `<section class="mq" aria-label="Skills and tools"><div class="mq-row" data-dir="-1">${row1+row1+row1}</div><div class="mq-row t" data-dir="1">${row2+row2+row2}</div></section>`;
 }
 function testimonials(){
@@ -719,9 +757,9 @@ function testimonials(){
   <div class="tq-wrap" id="tqWrap" data-cursor="Drag"><div class="tq-row">${PROJECTS.slice(0,6).map(p=>`<figure class="tq">${QM}<blockquote>${p.quote[0]}</blockquote><figcaption class="tq-by"><span class="av" aria-hidden="true">${ini(p.quote[1])}</span><span><b>${p.quote[1]}</b><small>${p.quote[2]}</small></span><a class="link" href="#/work/${p.slug}">See project</a></figcaption></figure>`).join("")}</div></div></div></section>`;
 }
 function footer(){return `<div class="foot">
- <div class="foot-top"><h2>${KIND==="contact"?"Talk soon.":"Let's make something people love."}</h2>${KIND==="contact"?"":`<a class="orb" href="#/contact" data-mag data-cursor="Say hi">Book a free call</a>`}</div>
- <div class="foot-mid"><button class="copy" id="copy" type="button" data-cursor="Copy">hello@adeline.design<em id="copyL">Copy email</em></button>
-  <ul class="soc"><li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a></li><li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+ <div class="foot-top"><h2>${KIND==="contact"?"Talk soon.":"Let's make something people love."}</h2>${KIND==="contact"?"":`<a data-book class="orb" href="#/contact" data-mag data-cursor="Say hi">Book a free call</a>`}</div>
+ <div class="foot-mid"><button class="copy" id="copy" type="button" data-cursor="Copy">adelinerieder50@gmail.com<em id="copyL">Copy email</em></button>
+  <ul class="soc"><li><a href="${LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
  <div class="foot-b"><span>© ${new Date().getFullYear()} Adeline. Designed with care.</span><nav aria-label="Footer"><a href="#/work">Work</a><a href="#/services">Services</a><a href="#/about">About</a><button id="toTop" class="link" type="button" style="border:0;background-color:transparent;cursor:pointer;color:inherit;font-size:14px;padding:0">Back to top</button></nav></div>
 </div>`}
 
@@ -732,7 +770,7 @@ P.home=()=>`
 <section class="hero" id="hero">
  <div class="hero-top">
   <p class="hello fade">Hi, I'm Adeline <span class="hand">and I design things</span> people enjoy using.</p>
-  <p class="avail fade d2"><i aria-hidden="true"></i>Booking projects for November</p>
+  <p class="avail fade d2"><i aria-hidden="true"></i>Booking projects for January</p>
  </div>
  <div class="hero-name" id="heroName">
   <h1 class="d-xxl" aria-label="Adeline">${split("Adeline")}</h1>
@@ -746,7 +784,7 @@ P.home=()=>`
  </div>
  <div class="hero-foot">
   <p class="lead fade d2">I help founders and growing teams launch products, brands, and websites that look great and are easy to use.</p>
-  <div class="ctas fade d3"><a class="btn btn-acc" href="#/contact" data-mag>Book a free call</a><a class="btn btn-line" href="#/work">See my work</a></div>
+  <div class="ctas fade d3"><a data-book class="btn btn-acc" href="#/contact" data-mag>Book a free call</a><a class="btn btn-line" href="#/work">See my work</a></div>
   <p class="scroll-h fade d3"><i aria-hidden="true"></i>Scroll to explore</p>
  </div>
 </section>
@@ -824,13 +862,13 @@ const PRINC=[
 P.about=()=>`
 <section class="phead"><div class="wrap ab">
  <div class="arch" id="arch"><div class="arch-in" id="archIn"><img src="adeline.jpg" alt="Adeline, smiling, with long blonde hair" width="480" height="480"></div><p class="note">That's me, somewhere between Figma and coffee.</p></div>
- <div><h1 class="d-xl" aria-label="Hi, I'm Adeline.">${split("Hi, I'm")}<br>${split("Adeline.")}</h1>
+ <div><h1 class="d-xl" aria-label="Hi, I'm Adeline.">${split("Hi, I'm")} <br>${split("Adeline.")}</h1>
   <div class="lead" style="margin-top:32px;display:grid;gap:1em;max-width:56ch">
    <p style="font-size:clamp(22px,2vw,30px);line-height:1.3;font-weight:600">I'm a UI/UX and product designer who loves turning messy ideas into things that feel simple.</p>
    <p class="mute">For the past six years I've worked with startups, healthcare teams, and service businesses, designing everything from patient booking flows to brands and marketing websites.</p>
    <p class="mute">I started out working directly with clients, which taught me the most important part of design: listening. Today I look after projects from the first call to launch.</p>
   </div>
-  <div class="ctas" style="margin-top:36px"><a class="btn btn-acc" href="#/contact" data-mag>Book a free call</a><a class="btn btn-line" href="#/work">See my work</a></div>
+  <div class="ctas" style="margin-top:36px"><a data-book class="btn btn-acc" href="#/contact" data-mag>Book a free call</a><a class="btn btn-line" href="#/work">See my work</a></div>
  </div>
 </div></section>
 <section class="sec" style="padding-top:clamp(40px,6vw,96px)"><div class="wrap"><h2 class="d-l">How I work</h2><div class="princ">${PRINC.map(x=>`<div>${x[2]}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div></section>
@@ -842,7 +880,7 @@ ${marquee()}
   <div><p class="tlabel">Build</p>${tools(["Webflow","WordPress","Squarespace","HubSpot","Elementor"])}</div>
   <div><p class="tlabel">Working together</p>${tools(["Notion","Loom","Slack","Google Analytics"])}</div>
  </div>
- <div style="margin-top:clamp(48px,6vw,80px)"><p class="tlabel">Industries I know well</p><ul class="inds"><li>Healthcare</li><li>SaaS and tech</li><li>Property tech</li><li>Wellness</li><li>Marketing agencies</li><li>Consumer apps</li></ul></div>
+ <div style="margin-top:clamp(48px,6vw,80px)"><p class="tlabel">Industries I know well</p><ul class="inds"><li>Healthcare</li> <li>SaaS and tech</li> <li>Property tech</li> <li>Wellness</li> <li>Marketing agencies</li> <li>Consumer apps</li></ul></div>
 </div></section>`;
 
 const NEEDS=[["ui","UI/UX design"],["graphic","Graphic design"],["cms","CMS website"],["unsure","Not sure yet"]];
@@ -858,15 +896,15 @@ P.contact=()=>`
    <div class="fld"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email"><span class="err" aria-live="polite"></span></div>
    <div class="fld full"><label for="fMsg">Tell me a little about your project (optional)</label><textarea id="fMsg" rows="4"></textarea></div>
   </div></fieldset>
-  <div class="form-f"><p>Your details are only used to reply to you.</p><button class="btn btn-acc" type="submit" data-mag>Send message</button></div>
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="form-f"><p>Your details are only used to reply to you.</p><button class="btn btn-acc" type="submit" id="fSend" data-mag>Send message</button></div>
+  <p class="err" id="formErr" role="alert"></p>
  </form>
  <aside class="book" id="book" aria-labelledby="bookH">
-  <div class="book-h"><span class="av" aria-hidden="true">A</span><div><b id="bookH">Book a free 30-minute call</b><small>Video call, times in your time zone</small></div></div>
-  <div><p class="tlabel" style="margin-bottom:10px">Pick a day</p><div class="days" id="days" role="group" aria-label="Day"></div></div>
-  <div><p class="tlabel" style="margin-bottom:10px">Pick a time</p><div class="slots" id="slots" role="group" aria-label="Time"></div></div>
-  <div class="fld"><label for="bEmail">Your email</label><input id="bEmail" type="email" autocomplete="email" placeholder="name@company.com"><span class="err" aria-live="polite"></span></div>
-  <button class="btn btn-acc" type="button" id="bookBtn" disabled>Request this time</button>
-  <div class="ct-alt">Prefer email?<a href="mailto:hello@adeline.design">hello@adeline.design</a></div>
+  <div class="book-h"><img class="av" src="adeline.jpg" alt="" width="52" height="52"><div><b id="bookH">Book a free 30-minute call</b> <small>Video call, times in your time zone</small></div></div>
+  <ul class="book-pts"><li>${CHECK}30 minutes, free, no pressure</li> <li>${CHECK}Pick any open time in your time zone</li> <li>${CHECK}Instant calendar invite</li></ul>
+  <a class="btn btn-acc" id="bookBtn" data-book href="${CALL_HREF}" ${BOOKING_URL?'target="_blank" rel="noopener"':""}>See available times</a>
+  <div class="ct-alt">Prefer email?<a href="mailto:${EMAIL}">${EMAIL}</a></div>
  </aside>
 </div>`;
 
@@ -894,6 +932,29 @@ function go(){
   tx.animate([{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:600,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}).finished.then(()=>{render();app.focus({preventScroll:true});return tx.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 0 100% 0)"}],{duration:700,delay:80,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}).finished}).then(()=>{busy=false});
 }
 window.addEventListener("hashchange",()=>{closeMenu();go()});
+
+/* ---------- booking modal (Calendly embedded) ---------- */
+const bk=$("#bk"),bkFrame=$("#bkFrame");
+$("#bkExt").href=BOOKING_URL;
+function openBook(){
+  if(!bkFrame.querySelector("iframe")){
+    const f=document.createElement("iframe");
+    f.title="Book a free 30-minute call with Adeline";
+    f.src=`${BOOKING_URL}?embed_domain=${encodeURIComponent(location.hostname||"adelinerieder.github.io")}&embed_type=Inline&hide_gdpr_banner=1`;
+    f.addEventListener("load",()=>{const l=bkFrame.querySelector(".bk-load");if(l)l.remove()});
+    bkFrame.appendChild(f);
+  }
+  document.body.style.overflow="hidden";if(lenis)lenis.stop();
+  bk.showModal();
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-book]");
+  if(!a||!BOOKING_URL||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();if(typeof closeMenu==="function")closeMenu();openBook();
+});
+$("#bkClose").onclick=()=>bk.close();
+bk.addEventListener("click",e=>{if(e.target===bk)bk.close()});
+bk.addEventListener("close",()=>{document.body.style.overflow="";if(lenis)lenis.start()});
 
 /* ---------- loop, smooth scroll, header ---------- */
 if(window.Lenis&&!REDUCE){try{lenis=new Lenis({lerp:.09})}catch(e){lenis=null}}
@@ -928,7 +989,7 @@ function curTick(){if(!FINE||REDUCE)return;rx+=(mx-rx)*.2;ry+=(my-ry)*.2;ring.st
 /* ---------- shared init ---------- */
 function initShared(){
   const tt=$("#toTop");if(tt)tt.addEventListener("click",()=>{lenis?lenis.scrollTo(0,{duration:1.4}):window.scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})});
-  const cp=$("#copy");if(cp)cp.addEventListener("click",()=>{const done=()=>{cp.classList.add("ok");$("#copyL").textContent="Copied";setTimeout(()=>{cp.classList.remove("ok");$("#copyL").textContent="Copy email"},1800)};try{navigator.clipboard.writeText("hello@adeline.design").then(done,()=>{location.href="mailto:hello@adeline.design"})}catch(e){location.href="mailto:hello@adeline.design"}});
+  const cp=$("#copy");if(cp)cp.addEventListener("click",()=>{const done=()=>{cp.classList.add("ok");$("#copyL").textContent="Copied";setTimeout(()=>{cp.classList.remove("ok");$("#copyL").textContent="Copy email"},1800)};try{navigator.clipboard.writeText("adelinerieder50@gmail.com").then(done,()=>{location.href="mailto:adelinerieder50@gmail.com"})}catch(e){location.href="mailto:adelinerieder50@gmail.com"}});
   $$(".qa button").forEach(b=>b.addEventListener("click",()=>{const q=b.parentElement,o=!q.classList.contains("open");q.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o));if(lenis)setTimeout(()=>lenis.resize(),650)}));
   $$("[data-need]").forEach(a=>a.addEventListener("click",()=>{PRE_NEED_NEXT=a.dataset.need}));
   // marquees move with scroll speed
@@ -1020,26 +1081,26 @@ function initContact(){
     if(!nm.value.trim()){setErr(nm,"Add your name so I know who to reply to.");bad=bad||nm}
     if(!okEmail(em.value)){setErr(em,"Enter an email like name@company.com.");bad=bad||em}
     if(bad){bad.focus();return}
-    const d=document.createElement("div");d.className="done";d.tabIndex=-1;
-    d.innerHTML=`${CHECK.replace('stroke-width="2.2"','stroke-width="2"')}<h2 class="d-m">Message sent. Thanks, ${esc(nm.value.trim().split(" ")[0])}!</h2><p class="mute">I'll reply within one business day. (Prototype: nothing was actually sent.)</p><a class="btn btn-line" href="#/work">See my work while you wait</a>`;
-    form.replaceWith(d);d.focus();
-  });
-  // booking
-  const days=$("#days"),slots=$("#slots"),btn=$("#bookBtn"),be=$("#bEmail");let day=null,time=null;
-  const list=[];const dt=new Date();while(list.length<5){dt.setDate(dt.getDate()+1);const w=dt.getDay();if(w>0&&w<6)list.push(new Date(dt))}
-  days.innerHTML=list.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="false"><span>${d.toLocaleDateString(undefined,{weekday:"short"})}</span><b>${d.getDate()}</b></button>`).join("");
-  const TIMES=["10:00","13:30","16:00"];
-  slots.innerHTML=TIMES.map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${t}</button>`).join("");
-  const upd=()=>{btn.disabled=!(day!==null&&time)};
-  days.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;day=+b.dataset.d;$$("button",days).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));upd()});
-  slots.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;time=b.dataset.t;$$("button",slots).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));upd()});
-  be.addEventListener("input",()=>setErr(be,""));
-  btn.addEventListener("click",()=>{
-    if(!okEmail(be.value)){setErr(be,"Add your email so I can confirm the call.");be.focus();return}
-    const d=list[day].toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-    const box=document.createElement("div");box.className="book-ok";box.setAttribute("role","status");
-    box.innerHTML=`<b>Requested: ${d} at ${time}</b><p class="mute">I'll send a calendar invite to ${esc(be.value.trim())}. (Prototype: nothing was actually sent.)</p>`;
-    btn.replaceWith(box);
+    if(form.elements._honey.value)return;
+    const needs=$$("input[name=need]:checked",form).map(i=>i.closest("label").textContent.trim()).join(", ");
+    const budget=($("input[name=budget]:checked",form)||{}).value||"Not given";
+    const msg=$("#fMsg").value.trim();
+    const send=$("#fSend"),ferr=$("#formErr");
+    send.disabled=true;send.textContent="Sending…";ferr.textContent="";
+    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
+      _subject:`New project enquiry from ${nm.value.trim()}`,_template:"table",_captcha:"false",_replyto:em.value.trim(),
+      Name:nm.value.trim(),Email:em.value.trim(),"What they need":needs,Budget:budget,Message:msg||"(none)"})})
+    .then(r=>r.json().then(j=>{if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"Failed")}))
+    .then(()=>{
+      const d=document.createElement("div");d.className="done";d.tabIndex=-1;
+      d.innerHTML=`${CHECK.replace('stroke-width="2.2"','stroke-width="2"')}<h2 class="d-m">Message sent. Thanks, ${esc(nm.value.trim().split(" ")[0])}!</h2><p class="mute">I'll reply within one business day.</p><a class="btn btn-line" href="#/work">See my work while you wait</a>`;
+      form.replaceWith(d);d.focus();
+    })
+    .catch(()=>{
+      send.disabled=false;send.textContent="Send message";
+      const body=`Name: ${nm.value.trim()}\nEmail: ${em.value.trim()}\nNeeds: ${needs}\nBudget: ${budget}\n\n${msg}`;
+      ferr.innerHTML=`Sorry, that didn't go through. <a href="mailto:${EMAIL}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(body)}">Send it by email instead</a>.`;
+    });
   });
 }
 
