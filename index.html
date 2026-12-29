@@ -69,7 +69,7 @@ p{margin:0}
 .link:hover{background-size:0 1.5px;background-position:100% 100%}
 
 /* preloader */
-.pre{position:fixed;inset:0;z-index:500;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 32px) var(--pad) calc(env(safe-area-inset-bottom,0px) + 32px)}
+.pre{position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 32px) var(--pad) calc(env(safe-area-inset-bottom,0px) + 32px)}
 .pre-n{font-family:var(--fd);font-variation-settings:var(--fdvar);font-weight:var(--fdw);font-size:clamp(90px,18vw,280px);line-height:.8;letter-spacing:-.05em;align-self:flex-end;font-variant-numeric:tabular-nums}
 .pre-t{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
 .pre.out{transform:translateY(-100%);transition:transform 1s var(--ease)}
@@ -219,6 +219,7 @@ p{margin:0}
 .mq-row{display:flex;gap:clamp(28px,3.5vw,56px);width:max-content;align-items:center;will-change:transform}
 .mq-row span{font-family:var(--fd);font-variation-settings:var(--fdvar);font-weight:var(--fdw);font-size:clamp(40px,6vw,96px);letter-spacing:-.03em;white-space:nowrap;line-height:1}
 :root[data-font="b"] .mq-row span{font-size:clamp(30px,4.4vw,72px)}
+.mq-dup{display:contents}
 .mq-row i{width:clamp(16px,1.6vw,26px);aspect-ratio:1;background:var(--acc-ink);border-radius:50%;flex-shrink:0}
 .mq-row.t span{font-family:var(--fb);font-variation-settings:normal;font-weight:700;font-size:clamp(18px,1.6vw,24px);letter-spacing:0}
 .mq-row.t .tl-ic{width:38px;height:38px;background:#fff}
@@ -278,8 +279,8 @@ p{margin:0}
 .orb{width:clamp(160px,15vw,220px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;text-align:center;font-weight:800;font-size:18px;text-decoration:none;line-height:1.2;padding:22px;transition:background-color .3s}
 .orb:hover{background:var(--acc2)}
 .foot-mid{max-width:1400px;margin:clamp(48px,6vw,88px) auto 0;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-bottom:32px;border-bottom:1px solid var(--line)}
-.copy{display:inline-flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;font-family:var(--fd);font-variation-settings:var(--fdvar);font-weight:var(--fdw);font-size:clamp(24px,3vw,44px);letter-spacing:-.02em;padding:0}
-.copy em{font-style:normal;font-family:var(--fb);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--line);letter-spacing:0;transition:background-color .3s,color .3s}
+.copy{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px;text-align:left;background:none;border:0;cursor:pointer;font-family:var(--fd);font-variation-settings:var(--fdvar);font-weight:var(--fdw);font-size:clamp(24px,3vw,44px);letter-spacing:-.02em;padding:0}
+.copy em{white-space:nowrap;flex-shrink:0;font-style:normal;font-family:var(--fb);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--line);letter-spacing:0;transition:background-color .3s,color .3s}
 .copy.ok em{background:var(--acc);color:var(--acc-ink)}
 .soc{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:background-color .3s,color .3s}
@@ -297,7 +298,7 @@ p{margin:0}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,44px)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;line-height:1;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s}
-.chip .n{font-size:12px;opacity:.6}
+.wrow[hidden]{display:none!important}
 .chip:hover{border-color:var(--tx)}
 .chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px}
@@ -512,6 +513,10 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 
 /* frames (project visuals) */
 .fr{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:var(--ar,4/3);width:100%;background-color:hsl(var(--h) 46% 92%);background-image:radial-gradient(circle,hsl(var(--h) 30% 70% / .5) 1.1px,transparent 1.5px);background-size:20px 20px;isolation:isolate}
+.shot{background:var(--line)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lb-stage .fr.shot{width:auto;max-width:100%;aspect-ratio:auto;border-radius:16px;background:none}
+.lb-stage .shot img{position:static;width:auto;height:auto;max-width:min(100%,1160px);max-height:calc(100vh - 190px)}
 .fr-tag{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:hsl(var(--h) 30% 40%);background:hsl(var(--h) 50% 97% / .8);padding:3px 8px;border-radius:6px}
 .fr-in{position:absolute;inset:13% 11% 0;transition:transform .9s var(--out)}
 .fr-lab{position:absolute;left:0;top:-22px;font-size:11px;font-weight:600;color:hsl(var(--h) 30% 42%);white-space:nowrap}
@@ -704,9 +709,9 @@ const FEATURED=["knownwell","akssi","scribeware","screenbeam-cloud"];
 const QUOTES=["screenbeam-cloud","knownwell","scribeware"].map(k=>PROJECTS.find(p=>p.slug===k));
 const LOGOS=["knownwell","ScreenBeam","Scribeware","AKSSI","Memily","Pulse AI","DMTarget"];
 const SVC=[
- {k:"ui",t:"UI/UX and product design",d:"Apps, dashboards, and SaaS products that are easy to use and look like your brand.",inc:["Discovery and user flows","Wireframes","High-fidelity screens","Clickable prototype","Design system","Developer handoff"],time:"2 to 6 weeks",good:"Startups, SaaS, and healthcare teams",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 12h8"/></svg>',v:"dash",hue:250},
- {k:"graphic",t:"Graphic design and branding",d:"Logos, brand colours and type, and marketing graphics that make you look established from day one.",inc:["Logo and brand basics","Colour and type system","Social media graphics","Brochures and flyers","Pitch decks","Brand guide"],time:"1 to 3 weeks",good:"New businesses and rebrands",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="9" r="4.5"/><rect x="12" y="11" width="9" height="9" rx="2"/><path d="M3 20l4-6 3 4"/></svg>',v:"brand",hue:16},
- {k:"cms",t:"CMS websites",d:"Websites on Webflow, WordPress, Squarespace, or HubSpot that you can update yourself, no developer needed.",inc:["Website design","Build on your platform","Mobile-ready pages","SEO basics","Forms and tracking","Editing training"],time:"2 to 5 weeks",good:"Service businesses and marketing teams",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13l-2 2 2 2M16 13l2 2-2 2"/></svg>',v:"web",hue:196}
+ {k:"ui",t:"UI/UX and product design",d:"Apps, dashboards, and SaaS products that are easy to use and look like your brand.",inc:["Discovery and user flows","Wireframes","High-fidelity screens","Clickable prototype","Design system","Developer handoff"],time:"2 to 6 weeks",good:"Startups, SaaS, and healthcare teams",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 12h8"/></svg>',v:"dash",hue:250,shot:"pulse-ai-3"},
+ {k:"graphic",t:"Graphic design and branding",d:"Logos, brand colours and type, and marketing graphics that make you look established from day one.",inc:["Logo and brand basics","Colour and type system","Social media graphics","Brochures and flyers","Pitch decks","Brand guide"],time:"1 to 3 weeks",good:"New businesses and rebrands",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="9" r="4.5"/><rect x="12" y="11" width="9" height="9" rx="2"/><path d="M3 20l4-6 3 4"/></svg>',v:"brand",hue:16,shot:"akssi-2"},
+ {k:"cms",t:"CMS websites",d:"Websites on Webflow, WordPress, Squarespace, or HubSpot that you can update yourself, no developer needed.",inc:["Website design","Build on your platform","Mobile-ready pages","SEO basics","Forms and tracking","Editing training"],time:"2 to 5 weeks",good:"Service businesses and marketing teams",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13l-2 2 2 2M16 13l2 2-2 2"/></svg>',v:"web",hue:196,shot:"scribeware-1"}
 ];
 const PROCESS=[["Free call","30 minutes to talk about your goals, timeline, and budget. No pressure."],["Plan and quote","A clear written plan and a fixed price, so you know exactly what you're getting."],["Design and build","Regular check-ins and real screens to review, not mood boards."],["Launch and support","I launch it with you, show you how to use it, and stay around for questions."]];
 const FAQ=[
@@ -728,14 +733,19 @@ function ui(v){
   return '<div class="ui ui-w"><div class="ui-bar"><b></b><span><i></i><i></i><i></i></span></div><div class="ui-hero"><div><i></i><i></i><i></i></div><em></em></div><div class="ui-row"><i></i><i></i><i></i></div></div>';
 }
 const LABELS={web:"Website, desktop",dash:"Dashboard",mobile:"App screens",land:"Landing page",brand:"Brand system"};
+/* real mockups live in work/<slug>-<n>.webp; image 1 is the cover, the rest fill the gallery */
+const SHOTS={knownwell:6,"pulse-ai":6,akssi:7,"screenbeam-cloud":6,scribeware:7,memily:7};
+const shots=p=>Math.max((SHOTS[p.slug]||0)-1,0);
 function frame(p,i=0,o={}){
+  const src=p.shot||(i<(SHOTS[p.slug]||0)?`${p.slug}-${i+1}`:"");
+  if(src)return `<div class="fr shot"${o.alt?"":' aria-hidden="true"'}><img src="work/${src}.webp" alt="${o.alt?esc(o.alt):""}" decoding="async"${o.eager?"":' loading="lazy"'} draggable="false"></div>`;
   const v=o.v||(i===0?p.v:VARS[(VARS.indexOf(p.v)+i)%VARS.length]);
   const h=((p.hue||200)+i*12)%360;
   return `<div class="fr" style="--h:${h}${o.ar?";--ar:"+o.ar:""}" aria-hidden="true"><div class="fr-in"><span class="fr-lab" data-l="${esc(o.lab||((p.name||p.t)+", "+LABELS[v].toLowerCase()))}"></span>${ui(v)}</div>${o.tag?`<span class="fr-tag">${o.tag}</span>`:""}</div>`;
 }
 function packRows(n){if(n===2)return[2];const pat=[1,2,3,2,2,3],rows=[];let left=n,k=0;while(left>0){let t=pat[k%pat.length];if(left-t===1&&t>1)t=left<=3?left:t-1;t=Math.min(t,left);rows.push(t);left-=t;k++}return rows}
-const COLS={2:["1.4fr 1fr","1fr 1fr","1fr 1.4fr"],3:["1fr 1fr 1fr","2fr 1fr 1fr"]},RAR={1:"16/8",2:"16/6.6",3:"16/5.2"};
-function gallery(p,n){let idx=0,out="";packRows(n).forEach((c,r)=>{out+=`<div class="grow" style="grid-template-columns:${c===1?"1fr":COLS[c][r%COLS[c].length]};--rar:${RAR[c]}">`;for(let j=0;j<c;j++){idx++;out+=`<div class="gi"><button type="button" data-lb="${idx-1}" aria-label="Open image ${idx} of ${n}">${frame(p,idx,{tag:"Mockup "+idx})}</button></div>`}out+="</div>"});return out}
+const COLS={2:["1.4fr 1fr","1fr 1fr","1fr 1.4fr"],3:["1fr 1fr 1fr","2fr 1fr 1fr"]},RAR={1:"16/9",2:"16/6.6",3:"16/5.2"};
+function gallery(p,n){let idx=0,out="";packRows(n).forEach((c,r)=>{out+=`<div class="grow" style="grid-template-columns:${c===1?"1fr":COLS[c][r%COLS[c].length]};--rar:${RAR[c]}">`;for(let j=0;j<c;j++){idx++;out+=`<div class="gi"><button type="button" data-lb="${idx-1}" aria-label="Open image ${idx} of ${n}">${frame(p,idx,{})}</button></div>`}out+="</div>"});return out}
 
 
 /* ---------- shared pieces ---------- */
@@ -750,7 +760,7 @@ function marquee(){
   const tl=["Figma","Webflow","WordPress","Framer","HubSpot","Squarespace","Adobe Illustrator","Notion","Miro","Shopify"];
   const row1=words.map(w=>`<span>${w}</span> <i></i> `).join("");
   const row2=tl.map(t=>`<b>${toolIcon(t)}${t}</b> `).join("");
-  return `<section class="mq" aria-label="Skills and tools"><div class="mq-row" data-dir="-1">${row1+row1+row1}</div><div class="mq-row t" data-dir="1">${row2+row2+row2}</div></section>`;
+  return `<section class="mq" aria-label="Skills and tools"><div class="mq-row" data-dir="-1">${row1}<div class="mq-dup" aria-hidden="true">${row1+row1}</div></div><div class="mq-row t" data-dir="1">${row2}<div class="mq-dup" aria-hidden="true">${row2+row2}</div></div></section>`;
 }
 function testimonials(){
   return `<section class="sec" aria-labelledby="tqH"><div class="wrap"><div class="wk-head"><h2 class="d-l" id="tqH">Kind words</h2><p class="tq-hint">Drag to see more ${ARROW}</p></div>
@@ -760,7 +770,7 @@ function footer(){return `<div class="foot">
  <div class="foot-top"><h2>${KIND==="contact"?"Talk soon.":"Let's make something people love."}</h2>${KIND==="contact"?"":`<a data-book class="orb" href="#/contact" data-mag data-cursor="Say hi">Book a free call</a>`}</div>
  <div class="foot-mid"><button class="copy" id="copy" type="button" data-cursor="Copy">adelinerieder50@gmail.com<em id="copyL">Copy email</em></button>
   <ul class="soc"><li><a href="${LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
- <div class="foot-b"><span>© ${new Date().getFullYear()} Adeline. Designed with care.</span><nav aria-label="Footer"><a href="#/work">Work</a><a href="#/services">Services</a><a href="#/about">About</a><button id="toTop" class="link" type="button" style="border:0;background-color:transparent;cursor:pointer;color:inherit;font-size:14px;padding:0">Back to top</button></nav></div>
+ <div class="foot-b"><span>© 2026 Adeline. Designed with care.</span><nav aria-label="Footer"><a href="#/work">Work</a><a href="#/services">Services</a><a href="#/about">About</a><button id="toTop" class="link" type="button" style="border:0;background-color:transparent;cursor:pointer;color:inherit;font-size:14px;padding:0">Back to top</button></nav></div>
 </div>`}
 
 /* ---------- pages ---------- */
@@ -806,7 +816,7 @@ ${faq()}`;
 P.work=()=>`
 <section class="phead"><div class="wrap phead-row"><h1 class="d-xl" aria-label="My work">${split("My work")}</h1><p class="lead mute">Products, brands, and websites I've designed. Open any project for the full story.</p></div></section>
 <section style="padding:0 var(--pad) clamp(96px,11vw,160px)"><div class="wrap">
- <div class="bar"><div class="chips" role="group" aria-label="Filter projects">${CATS.map(([k,l],i)=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${i===0}">${l}<span class="n">${k==="all"?PROJECTS.length:PROJECTS.filter(p=>p.cats.includes(k)).length}</span></button>`).join("")}</div>
+ <div class="bar"><div class="chips" role="group" aria-label="Filter projects">${CATS.map(([k,l],i)=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>
  <div class="seg" role="group" aria-label="Layout"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div></div>
  <p class="sr" id="wLive" aria-live="polite"></p>
  <div class="wl" id="wl">${PROJECTS.map(wrow).join("")}</div><p class="empty" id="wEmpty" hidden>No projects here yet.</p>
@@ -823,13 +833,13 @@ function detailBody(p){
   <p class="lead mute" style="margin-top:24px">${p.sum}</p>
   <dl class="meta"><div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>My role</dt><dd>${p.role}</dd></div><div><dt>Industry</dt><dd>${p.industry}</dd></div><div><dt>Year</dt><dd>${p.year}</dd></div></dl>
  </div></header>
- <div class="cover reveal">${frame(p,0,{tag:"Cover mockup"})}</div>
+ <div class="cover reveal">${frame(p,0,{alt:p.name+" project preview",eager:1})}</div>
  <section class="dsec"><div class="wrap ps"><div><h2>The problem</h2><p>${longer(p.problem)}</p></div><div><h2>What I did</h2><p>${longer(p.solution)}</p></div></div></section>
  <section class="dsec"><div class="wrap how">
   <div class="how-side"><h2 class="d-m">How I did it</h2><p class="mute">${p.steps.length} steps, from the first call to handover.</p><div class="tools"><p class="tlabel">Tools I used</p>${tools(p.tools)}</div></div>
   <ol class="tline reveal">${p.steps.map((k,j)=>`<li style="--i:${j}"><span class="pn">${j+1}</span><b>${STEP[k]}</b><small>${p.how[k]}${TPL.text==="long"?" Each round ended with a clear decision, so the project never stalled.":""}</small></li>`).join("")}</ol>
  </div></section>
- <section class="dsec" aria-label="Project images"><div class="wrap"><div class="gal" id="dGal">${gallery(p,TPL.imgs)}</div><p class="gal-note">Select any image to view it full screen.</p></div></section>
+ ${shots(p)?`<section class="dsec" aria-label="Project images"><div class="wrap"><div class="gal" id="dGal">${gallery(p,shots(p))}</div><p class="gal-note">Select any image to view it full screen.</p></div></section>`:`<section class="dsec" aria-label="Project images"><div class="wrap"><p class="gal-note">Screens for this project are coming soon.</p></div></section>`}
  <section class="dsec"><div class="wrap">
   <h2 class="d-m">The results</h2>
   <div class="stats">${p.results.map(r=>`<div class="stat"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div>
@@ -849,7 +859,7 @@ P.services=()=>`
   <ul class="inc">${s.inc.map(x=>`<li>${CHECK}${x}</li>`).join("")}</ul>
   <div class="facts"><div class="fact">Typical timeline<b>${s.time}</b></div><div class="fact">Great for<b>${s.good}</b></div></div>
   <a class="btn btn-acc" href="#/contact" data-need="${s.k}" data-mag>Book a call about this</a>
- </div><div class="sblock-v">${frame({name:s.t,hue:s.hue,v:s.v},0,{lab:"Example, "+s.t.toLowerCase()})}</div></div>`).join("")}
+ </div><div class="sblock-v">${frame({name:s.t,hue:s.hue,v:s.v,shot:s.shot},0,{lab:"Example, "+s.t.toLowerCase()})}</div></div>`).join("")}
 </div></section>
 <section class="sec"><div class="wrap"><div class="wk-head"><h2 class="d-l">How we'd work together</h2><p class="lead mute">The same simple steps for every project.</p></div>${process()}</div></section>
 ${faq()}`;
@@ -872,7 +882,6 @@ P.about=()=>`
  </div>
 </div></section>
 <section class="sec" style="padding-top:clamp(40px,6vw,96px)"><div class="wrap"><h2 class="d-l">How I work</h2><div class="princ">${PRINC.map(x=>`<div>${x[2]}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div></section>
-${marquee()}
 <section class="sec"><div class="wrap">
  <h2 class="d-l">Skills and tools</h2>
  <div class="tgroups">
@@ -926,10 +935,12 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(booted)document.body.classList.add("go")}));
 }
 const tx=$("#tx");let first=true,busy=false,booted=false;
+// never let a slow or paused animation hold up a page change
+const settle=(a,ms)=>Promise.race([a.finished.catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
 function go(){
   if(first||REDUCE||busy){const wasFirst=first;first=false;render();if(!wasFirst)app.focus({preventScroll:true});return}
   busy=true;$("#txLabel").textContent=resolve().label;
-  tx.animate([{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:600,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}).finished.then(()=>{render();app.focus({preventScroll:true});return tx.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 0 100% 0)"}],{duration:700,delay:80,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}).finished}).then(()=>{busy=false});
+  settle(tx.animate([{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:260,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}),320).then(()=>{render();app.focus({preventScroll:true});return settle(tx.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 0 100% 0)"}],{duration:380,delay:40,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}),480)}).then(()=>{busy=false});
 }
 window.addEventListener("hashchange",()=>{closeMenu();go()});
 
@@ -1030,7 +1041,7 @@ function initHome(){
   ticks.push(()=>{if(innerWidth<=860){cards.forEach(c=>c.style.transform="");return}cards.forEach((c,i)=>{const nx=cards[i+1];if(!nx){c.style.transform="";return}const ct=c.getBoundingClientRect().top,nt=nx.getBoundingClientRect().top,h=c.offsetHeight;const p=clamp(1-(nt-ct)/h,0,1);c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.35})`})});
   // services hover preview
   const peek=$("#peek");if(FINE&&peek){let on=null,x=0,y=0,px=0,py=0;
-    const over=e=>{const el=e.target.closest(".svr");if(!el){peek.classList.remove("on");on=null;return}if(el!==on){on=el;const s=SVC.find(v=>v.k===el.dataset.svc);peek.innerHTML=frame({name:s.t,hue:s.hue,v:s.v})}peek.classList.add("on")};
+    const over=e=>{const el=e.target.closest(".svr");if(!el){peek.classList.remove("on");on=null;return}if(el!==on){on=el;const s=SVC.find(v=>v.k===el.dataset.svc);peek.innerHTML=frame({name:s.t,hue:s.hue,v:s.v,shot:s.shot})}peek.classList.add("on")};
     const mv=e=>{x=e.clientX;y=e.clientY};
     document.addEventListener("pointerover",over);document.addEventListener("pointermove",mv,{passive:true});
     ticks.push(()=>{px+=(x-px)*.12;py+=(y-py)*.12;peek.style.transform=`translate(${px+30}px,${py-140}px)`});
@@ -1060,7 +1071,7 @@ function initWork(){
 function initDetail(){
   const box=$("#pdw");if(!box)return;const item=PROJECTS.find(x=>x.slug===box.dataset.slug);
   const lb=$("#lb"),stage=$("#lbStage"),cnt=$("#lbCount");let idx=0;
-  function show(i){const n=TPL.imgs;idx=(i+n)%n;stage.innerHTML=frame(item,idx+1,{tag:"Mockup "+(idx+1)});cnt.textContent=`${idx+1} / ${n}`;if(!REDUCE)stage.firstElementChild.animate([{opacity:0,transform:"scale(.97)"},{opacity:1,transform:"none"}],{duration:420,easing:EASE})}
+  function show(i){const n=shots(item);idx=(i+n)%n;stage.innerHTML=frame(item,idx+1,{alt:`${item.name}, image ${idx+1} of ${n}`,eager:1});cnt.textContent=`${idx+1} / ${n}`;if(!REDUCE)stage.firstElementChild.animate([{opacity:0,transform:"scale(.97)"},{opacity:1,transform:"none"}],{duration:420,easing:EASE})}
   box.addEventListener("click",e=>{const b=e.target.closest("[data-lb]");if(!b)return;show(+b.dataset.lb);if(lenis)lenis.stop();lb.showModal()});
   $("#lbPrev").onclick=()=>show(idx-1);$("#lbNext").onclick=()=>show(idx+1);$("#lbClose").onclick=()=>lb.close();
   lb.onkeydown=e=>{if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1)};lb.onclose=()=>{if(lenis)lenis.start()};
@@ -1120,7 +1131,8 @@ if(REDUCE){pre.remove();reveal()}else{
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 <script type="text/javascript">window.addEventListener("load", function() { Calendly.initBadgeWidget({ url: 'https://calendly.com/adelinerieder/30min', text: 'Schedule time with me', color: '#0069ff', textColor: '#ffffff', branding: true }); });</script>
-<style>@media (max-width:860px){.calendly-badge-widget{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important;right:12px!important}}</style>
+<style>.foot-b{padding-right:230px}
+@media (max-width:860px){.foot-b{padding-right:0}.foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 168px)}.calendly-badge-widget{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important;right:12px!important}}</style>
 <!-- Calendly badge widget end -->
 </body>
 </html>
