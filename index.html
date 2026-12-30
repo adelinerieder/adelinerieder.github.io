@@ -515,6 +515,7 @@ dialog.lb::backdrop{background:rgba(14,10,22,.92)}
 .fr{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:var(--ar,4/3);width:100%;background-color:hsl(var(--h) 46% 92%);background-image:radial-gradient(circle,hsl(var(--h) 30% 70% / .5) 1.1px,transparent 1.5px);background-size:20px 20px;isolation:isolate}
 .shot{background:var(--line)}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:700px){.grow .fr.shot{aspect-ratio:auto}.grow .fr.shot img{position:static;height:auto;aspect-ratio:auto 4/3}}
 .lb-stage .fr.shot{width:auto;max-width:100%;aspect-ratio:auto;border-radius:16px;background:none}
 .lb-stage .shot img{position:static;width:auto;height:auto;max-width:min(100%,1160px);max-height:calc(100vh - 190px)}
 .fr-tag{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:hsl(var(--h) 30% 40%);background:hsl(var(--h) 50% 97% / .8);padding:3px 8px;border-radius:6px}
@@ -734,7 +735,7 @@ function ui(v){
 }
 const LABELS={web:"Website, desktop",dash:"Dashboard",mobile:"App screens",land:"Landing page",brand:"Brand system"};
 /* real mockups live in work/<slug>-<n>.webp; image 1 is the cover, the rest fill the gallery */
-const SHOTS={knownwell:6,"pulse-ai":6,akssi:7,"screenbeam-cloud":6,scribeware:7,memily:7};
+const SHOTS={knownwell:6,"pulse-ai":6,akssi:7,"screenbeam-cloud":6,scribeware:7,memily:7,"holistic-health-healing":7,dmtarget:7};
 const shots=p=>Math.max((SHOTS[p.slug]||0)-1,0);
 function frame(p,i=0,o={}){
   const src=p.shot||(i<(SHOTS[p.slug]||0)?`${p.slug}-${i+1}`:"");
@@ -942,7 +943,7 @@ function go(){
   busy=true;$("#txLabel").textContent=resolve().label;
   settle(tx.animate([{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:260,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}),320).then(()=>{render();app.focus({preventScroll:true});return settle(tx.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 0 100% 0)"}],{duration:380,delay:40,easing:"cubic-bezier(.76,0,.24,1)",fill:"forwards"}),480)}).then(()=>{busy=false});
 }
-window.addEventListener("hashchange",()=>{closeMenu();go()});
+window.addEventListener("hashchange",()=>{closeMenu();document.querySelectorAll("dialog[open]").forEach(d=>d.close());go()});
 
 /* ---------- booking modal (Calendly embedded) ---------- */
 const bk=$("#bk"),bkFrame=$("#bkFrame");
